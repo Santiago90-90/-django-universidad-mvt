@@ -54,3 +54,11 @@ class Producto(models.Model):
     def __str__(self):
         return self.nombre
 
+class MuestraAgua(models.Model):
+    fecha = models.DateField(auto_now_add=True)
+    ph = models.DecimalField('pH', max_digits=4, decimal_places=2)
+    descripcion = models.CharField(max_length=150, blank=True)
+    evidencia_fotografica = models.ImageField(upload_to='laboratorio/', null=True, blank=True)
+
+    def __str__(self):
+        return f'Muestra {self.fecha} - pH {self.ph}'

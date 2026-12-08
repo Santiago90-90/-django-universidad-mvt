@@ -1,6 +1,10 @@
 from django.contrib import admin
-from .models import Categoria, Producto, Cliente
 
+from .models import Categoria, Producto, Cliente, MuestraAgua
+
+@admin.register(MuestraAgua)
+class MuestraAguaAdmin(admin.ModelAdmin):
+    list_display = ['fecha', 'ph', 'descripcion']
 
 @admin.register(Categoria)
 class CategoriaAdmin(admin.ModelAdmin):
